@@ -1,4 +1,4 @@
-site_name: Reference Design Guideline for Low Speed Autonomy (LSA) Vehicles
+site_name: Low-Speed Shuttle Reference Design
 site_url: https://autowarefoundation.github.io/LSA-reference-design-docs
 repo_url: https://github.com/autowarefoundation/LSA-reference-design-docs
 edit_uri: https://github.com/autowarefoundation/LSA-reference-design-docs/edit/main/docs/
@@ -8,47 +8,57 @@ copyright: Copyright &copy; 2025 The Autoware Foundation
 
 theme:
   name: material
+  custom_dir: overrides
   features:
-    - navigation.expand
     - navigation.indexes
     - navigation.instant
+    - navigation.instant.progress
+    - navigation.path
     - navigation.sections
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.top
     - navigation.footer
+    - navigation.tracking
+    - content.action.edit
+    - content.code.copy
+    - toc.follow
   favicon: assets/images/autoware-foundation.png
   icon:
-    logo: fontawesome/solid/car
+    logo: fontawesome/solid/van-shuttle
     repo: fontawesome/brands/github
+  font:
+    text: Montserrat
+    code: Roboto Mono
   language: en
   palette:
     - scheme: default
-      primary: white
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to dark mode
-    - scheme: slate
-      primary: grey
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
         name: Switch to light mode
 
 extra:
-  font:
-    text: Roboto
-    code: Roboto Mono
   version:
     provider: mike
 
 extra_css:
+  - assets/css/theme.css
   - assets/css/extra.css
   - https://use.fontawesome.com/releases/v5.15.4/css/all.css
 
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+hooks:
+  - hooks/redirects.py
 
 plugins:
   - awesome-pages
@@ -64,15 +74,17 @@ markdown_extensions:
   - abbr
   - admonition
   - attr_list
-  - codehilite:
-      guess_lang: false
   - footnotes
+  - md_in_html
+  - tables
   - pymdownx.arithmatex
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.snippets:
       auto_append:
         - includes/abbreviations.md
