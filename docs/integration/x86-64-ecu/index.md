@@ -1,10 +1,10 @@
-# x86\_64-based ECU Configuration
+# x86-64 ECU configuration
 
 Deploy Autoware on Intel/AMD platforms for LSA vehicles.
 
-## CUDA and GPU Configuration
+## CUDA and GPU configuration
 
-### 1. CUDA Toolkit Installation
+### 1. CUDA toolkit installation
 
 For x86\_64-based systems, CUDA must be installed manually. Visit the [NVIDIA CUDA Toolkit Archive](https://developer.nvidia.com/cuda-toolkit-archive) to find the appropriate version for your system.
 
@@ -36,7 +36,7 @@ nvidia-smi
 nvcc --version
 ```
 
-### 2. Install Additional GPU Libraries
+### 2. Install additional GPU libraries
 
 ```bash
 # Install cuDNN (after CUDA toolkit is installed)
@@ -47,7 +47,7 @@ sudo apt install -y cudnn
 sudo apt install -y tensorrt
 ```
 
-### 3. Configure GPU Environment
+### 3. Configure GPU environment
 
 ```bash
 # Add CUDA to PATH
@@ -59,9 +59,9 @@ source ~/.bashrc
 nvidia-smi
 ```
 
-## Performance Monitoring
+## Performance monitoring
 
-### System Monitoring Tools
+### System monitoring tools
 
 ```bash
 # CPU and system monitoring
@@ -77,7 +77,7 @@ ros2 run rqt_top rqt_top
 iftop
 ```
 
-### ROS 2 Performance Analysis
+### ROS 2 performance analysis
 
 ```bash
 # Monitor topic frequencies
@@ -90,5 +90,5 @@ ros2 run rqt_top rqt_top
 ros2 run rqt_graph rqt_graph
 ```
 
-## Next Steps
-See [Sensor Configuration Guide](../sensor-configuration/index.md) for detailed sensor setup.
+## Next steps
+See [Sensor Configuration Guide](../sensors/index.md) for detailed sensor setup.

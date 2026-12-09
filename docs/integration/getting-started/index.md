@@ -1,8 +1,8 @@
-# Getting Started
+# Getting started
 
 Foundational setup for deploying Autoware on Ubuntu 22.04 (AMD64/ARM64).
 
-## Deployment Overview
+## Deployment overview
 
 ```mermaid
 graph TD
@@ -16,17 +16,17 @@ graph TD
     style F fill:#c8e6c9
 ```
 
-## System Requirements
+## System requirements
 
-### Hardware Requirements
+### Hardware requirements
 
-#### Minimum Specifications
+#### Minimum specifications
 - **CPU**: 8-core x86_64 (Intel/AMD) or ARMv8 (ARM64)
 - **RAM**: 32 GB (16 GB for simulation-only)
 - **Storage**: 30 GB of free space
 - **GPU**: NVIDIA GPU with CUDA 11.8+ and Compute Capability 5.0+ (required for perception)
 
-#### Recommended Specifications
+#### Recommended specifications
 - **CPU**: 16+ cores
 - **RAM**: 64 GB+
 - **Storage**: 100 GB+ SSD
@@ -37,21 +37,21 @@ graph TD
 - Internet access for setup
 - Optional: Secondary interface for vehicle communication
 
-### Operating System
+### Operating system
 - Ubuntu 22.04 LTS
 - Kernel 5.15+
 - Real-time kernel recommended for production
 
-## Deployment Options
+## Deployment options
 
 Choose between two deployment approaches:
 
 1. **Native Installation** - Direct installation on the host system
 2. **Containerized Deployment** (Recommended) - Using Docker for isolation and reproducibility
 
-## System Preparation
+## System preparation
 
-### 1. Install Essential Packages
+### 1. Install essential packages
 
 ```bash
 # Update package lists and upgrade system
@@ -73,14 +73,14 @@ sudo apt install -y \
 ```
 
 
-## Containerized Deployment Workflow
+## Containerized deployment workflow
 
-If you prefer to install Autoware on Intel/AMD-based ECUs from native source code, you may refer to [this page](./source-installation.md) and skip the remaining of this page.
+If you prefer to install Autoware on Intel/AMD-based ECUs from native source code, you may refer to [this page](../x86-64-ecu/source-installation.md) and skip the remaining of this page.
 
 
 This section describes the recommended containerized deployment approach using Docker, Ansible, and Debian packages.
 
-### 1. Configure Host System
+### 1. Configure host system
 
 Before deploying containers, ensure your host system has the necessary tools:
 
@@ -100,23 +100,23 @@ Before deploying containers, ensure your host system has the necessary tools:
    nvidia-smi
    ```
 
-### 2. Pull Pre-configured Images
+### 2. Pull pre-configured images
 
-Use pre-configured Docker images that include CUDA and necessary dependencies:
+Use the Docker images of the Autoware 2.0.0 release. They include CUDA, cuDNN, and TensorRT. The images are multi-arch, so the same tag works on x86-64 ECUs and on NVIDIA Jetson (arm64). The campus shuttle uses ROS 2 Humble, because JetPack 6 is based on Ubuntu 22.04.
 
-#### For x86\_64 Systems
 ```bash
-docker pull ghcr.io/autowarefoundation/autoware:universe-cuda-20250414
+# Runtime image
+docker pull ghcr.io/autowarefoundation/autoware:universe-cuda-humble-2.0.0
+
+# Development image, to build your vehicle and sensor packages
+docker pull ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0
 ```
 
-#### For ARM64 Systems (Jetson)
-```bash
-docker pull nvcr.io/nvidia/l4t-tensorrt:r8.6.2-devel
-```
+For the list of the images, see [Docker installation](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation/) in the Autoware documentation.
 
 **Note**: These images include CUDA pre-installed. For custom CUDA installations, see [Workflow Customization](../workflow-customization/index.md).
 
-### 3. Enter Container Environment
+### 3. Enter container environment
 
 Launch the container with GPU support and necessary mounts:
 
@@ -135,36 +135,13 @@ docker run -it --name autoware-dev \
 
 Replace `<image-name>` with the image you pulled in step 2.
 
-### 4. Configure Container Environment with Ansible
+### 4. Use Autoware in the container
 
-Inside the container, download and run the Ansible configuration:
+The runtime image already contains Autoware 2.0.0 in `/opt/autoware`. Its entrypoint sources `/opt/ros/humble/setup.bash` and `/opt/autoware/setup.bash`, so you do not need to install Autoware again. For the full `docker run` command, with the map and the model volumes, see [Usage](https://github.com/autowarefoundation/autoware/blob/2.0.0/docker/README.md#usage) in the Autoware repository.
 
-```bash
-git clone -b 2025.02 https://github.com/autowarefoundation/autoware.git
-cd autoware
-./setup-dev-env.sh
-```
+To build your own packages, for example the vehicle interface and the sensor kit of the shuttle, use the development image and build them in a workspace on top of `/opt/autoware`.
 
-### 5. Install Autoware Debian Packages
-
-After Ansible configuration, visit the Autoware Debian package [release page](https://github.com/NEWSLabNTU/autoware/releases/tag/rosdebian%2F2025.02-1) and install Autoware packages:
-
-```bash
-# Configure Autoware repository (example for x86_64)
-# Visit the release page and download autoware-localrepo_2025.2-1_amd64.deb. Then,
-sudo apt install ./autoware-localrepo_2025.2-1_amd64.deb
-
-# Update and install Autoware
-sudo apt update
-sudo apt install -y autoware-full
-
-# Source the environment
-source /opt/autoware/autoware-env
-```
-
-For ARM64/Jetson systems, use the appropriate repository package from the release page.
-
-### 6. Verification
+### 5. Verification
 
 Verify the installation is successful:
 
@@ -185,11 +162,11 @@ ros2 launch autoware_launch planning_simulator.launch.xml
 If all checks pass, your containerized Autoware environment is ready for use.
 
 
-## Post-Installation Verification
+## Post-installation verification
 
 This section uses a shell script to verify if the Autoware is successfully deployed to the system.
 
-### 1. System Check Script
+### 1. System check script
 
 Download the system check script [here](assets/verify-installation.sh) and move the shell script to the working directory. Executes the verification script to verify the deployment.
 
@@ -198,13 +175,13 @@ chmod +x verify-installation.sh
 ./verify-installation.sh
 ```
 
-### 2. Test Basic Functionality
+### 2. Test basic functionality
 
 Follow the [tutorial](https://autowarefoundation.github.io/autoware-documentation/main/tutorials/ad-hoc-simulation/planning-simulation/) to run the planning simulation.
 
-## Next Steps
+## Next steps
 
 With the base system configured, proceed to one of the following sections:
 
-1. **[x86_64-based ECU Configuration](../x86_64-based_ECU/index.md)** for Intel/AMD platforms
-2. **[ARM-based ECU Configuration](../ARM-based_ECU/index.md)** for NVIDIA Jetson and the other ARM platforms
+1. **[x86_64-based ECU Configuration](../x86-64-ecu/index.md)** for Intel/AMD platforms
+2. **[ARM-based ECU Configuration](../arm-ecu/index.md)** for NVIDIA Jetson and the other ARM platforms

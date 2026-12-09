@@ -1,8 +1,8 @@
-# Workflow Customization
+# Workflow customization
 
 This guide covers advanced customization options for the containerized Autoware deployment workflow.
 
-## Customization Workflow Overview
+## Customization workflow overview
 
 ```mermaid
 graph TB
@@ -66,19 +66,19 @@ graph TB
     style F1 fill:#f5f5f5
 ```
 
-## Step 1: Host Configuration Customization
+## Step 1: host configuration customization
 
-### Install Host Sensor Drivers
+### Install host sensor drivers
 
 Some of the sensors ship proprietary drivers and userspace libraries, usually named SDKs. For example, StereoLabs cameras require the ZED Link driver and the ZED SDK to be installed. In the containerized setup, the ZED Link driver is installed on the host system, while the SDK is installed in the container.
 
-## Step 2: Image Customization
+## Step 2: image customization
 
-### CUDA Installation in Custom Images
+### CUDA installation in custom images
 
 While the recommended pre-built images include CUDA, you may need to install or update CUDA in custom containers:
 
-### For x86\_64 Containers
+### For x86\_64 containers
 
 ```dockerfile
 # Install CUDA in Dockerfile
@@ -89,7 +89,7 @@ RUN wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86
     rm cuda-keyring_1.1-1_all.deb
 ```
 
-### For ARM64/Jetson Containers
+### For ARM64/Jetson containers
 
 CUDA is typically pre-installed via JetPack. To verify or update:
 
@@ -100,13 +100,13 @@ nvcc --version
 # For custom installations, use NVIDIA SDK Manager on the host
 ```
 
-### Creating Custom Dockerfiles
+### Creating custom dockerfiles
 
 Extend the base Autoware image with custom components:
 
 ```dockerfile
 # Dockerfile.custom
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0
 
 # Install additional dependencies
 RUN apt-get update && apt-get install -y \
@@ -130,12 +130,12 @@ RUN chmod +x /custom_entrypoint.sh
 ENTRYPOINT ["/custom_entrypoint.sh"]
 ```
 
-### Multi-Stage Build for Development
+### Multi-stage build for development
 
 ```dockerfile
 # Dockerfile.dev
 # Build stage
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64 AS builder
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0 AS builder
 
 WORKDIR /workspace
 COPY src/ ./src/
@@ -145,7 +145,7 @@ RUN . /opt/ros/humble/setup.bash && \
     colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 # Runtime stage
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0
 
 # Copy built packages
 COPY --from=builder /workspace/install /opt/autoware/custom
@@ -154,13 +154,13 @@ COPY --from=builder /workspace/install /opt/autoware/custom
 RUN echo "source /opt/autoware/custom/setup.bash" >> ~/.bashrc
 ```
 
-### Cross-Compilation
+### Cross-compilation
 
 For faster builds, consider cross-compilation from an x86\_64 host. See [Docker Cross-Compilation Guide](https://docs.docker.com/build/building/multi-platform/) for details.
 
-## Step 3: Container Runtime Customization
+## Step 3: container runtime customization
 
-### GPU and Hardware Access
+### GPU and hardware access
 
 Configure Docker run commands for optimal hardware access:
 
@@ -191,7 +191,7 @@ docker run -it --rm \
   custom-autoware:latest
 ```
 
-### Resource Limits and Performance Tuning
+### Resource limits and performance tuning
 
 ```yaml
 # docker-compose.custom.yml
@@ -226,7 +226,7 @@ services:
         hard: 99
 ```
 
-### Network Configuration for Fleet Deployment
+### Network configuration for fleet deployment
 
 ```bash
 # Create custom bridge network
@@ -243,9 +243,9 @@ docker run -d --network autoware-fleet \
   custom-autoware:latest
 ```
 
-## Step 4: Environment Configuration
+## Step 4: environment configuration
 
-### Creating Custom Roles
+### Creating custom roles
 
 Extend the deployment with custom Ansible roles:
 
@@ -254,7 +254,7 @@ Extend the deployment with custom Ansible roles:
 mkdir -p ansible/roles/custom_component/{tasks,defaults,meta}
 ```
 
-#### Example: Custom Sensor Configuration Role
+#### Example: custom sensor configuration role
 
 ```yaml
 # ansible/roles/lidar_config/tasks/main.yml
@@ -280,7 +280,7 @@ mkdir -p ansible/roles/custom_component/{tasks,defaults,meta}
     dest: /opt/autoware/config/lidar.yaml
 ```
 
-#### Example: Platform-Specific Optimization Role
+#### Example: platform-specific optimization role
 
 ```yaml
 # ansible/roles/jetson_optimization/tasks/main.yml
@@ -299,7 +299,7 @@ mkdir -p ansible/roles/custom_component/{tasks,defaults,meta}
     line: 'TF_FORCE_GPU_ALLOW_GROWTH=true'
 ```
 
-### Customizing the Main Playbook
+### Customizing the main playbook
 
 Modify the main deployment playbook to include custom roles:
 
@@ -311,7 +311,7 @@ Modify the main deployment playbook to include custom roles:
   become: yes
   
   vars:
-    autoware_version: "2025.02"
+    autoware_version: "2.0.0"
     enable_gpu_optimization: true
     custom_sensors:
       - velodyne
@@ -331,15 +331,15 @@ Modify the main deployment playbook to include custom roles:
     - role: custom_component
 ```
 
-## Docker Image Customization
+## Docker image customization
 
-### Creating Custom Dockerfiles
+### Creating custom dockerfiles
 
 Extend the base Autoware image with custom components:
 
 ```dockerfile
 # Dockerfile.custom
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0
 
 # Install additional dependencies
 RUN apt-get update && apt-get install -y \
@@ -363,12 +363,12 @@ RUN chmod +x /custom_entrypoint.sh
 ENTRYPOINT ["/custom_entrypoint.sh"]
 ```
 
-### Multi-Stage Build for Development
+### Multi-stage build for development
 
 ```dockerfile
 # Dockerfile.dev
 # Build stage
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64 AS builder
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0 AS builder
 
 WORKDIR /workspace
 COPY src/ ./src/
@@ -378,7 +378,7 @@ RUN . /opt/ros/humble/setup.bash && \
     colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 # Runtime stage
-FROM ghcr.io/autowarefoundation/autoware:humble-2025.02-arm64
+FROM ghcr.io/autowarefoundation/autoware:universe-devel-cuda-humble-2.0.0
 
 # Copy built packages
 COPY --from=builder /workspace/install /opt/autoware/custom
@@ -387,10 +387,10 @@ COPY --from=builder /workspace/install /opt/autoware/custom
 RUN echo "source /opt/autoware/custom/setup.bash" >> ~/.bashrc
 ```
 
-## Step 5: Package Installation
+## Step 5: package installation
 
 This step focuses on installing pre-built Autoware packages from the local repository.
 
-### Custom Package Development
+### Custom package development
 
 For developing your own packages on top of Autoware, see the dedicated [Package Creation Guide](../package-creation/index.md).

@@ -1,22 +1,22 @@
-# Sensor Configuration
+# Sensor configuration
 
 Configure sensors for LSA vehicles with Autoware (platform-agnostic).
 
-## Supported Sensors
+## Supported sensors
 
-- **[LiDAR](../../hardware-configuration/Sensors-and-Actuators/lidars.md)**: 3D environment perception
-- **[Cameras](../../hardware-configuration/Sensors-and-Actuators/index.md)**: Object detection and classification
-- **[CAN Bus](../../hardware-configuration/Sensors-and-Actuators/index.md)**: Vehicle control interface
-- **[GNSS/IMU](../../hardware-configuration/Sensors-and-Actuators/index.md)**: Localization and navigation
-- **[Radar](../../hardware-configuration/Sensors-and-Actuators/index.md)**: Additional perception (optional)
+- **[LiDAR](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/)**: 3D environment perception
+- **[Cameras](../../platform/sensors/index.md)**: Object detection and classification
+- **[CAN Bus](../../platform/sensors/index.md)**: Vehicle control interface
+- **[GNSS/IMU](../../platform/sensors/index.md)**: Localization and navigation
+- **[Radar](../../platform/sensors/index.md)**: Additional perception (optional)
 
-## Network Configuration
+## Network configuration
 
-### Ethernet-based Sensors
+### Ethernet-based sensors
 
 Many modern sensors use Ethernet for high-bandwidth data transmission. Proper network configuration is crucial for reliable sensor operation.
 
-#### Network Interface Setup
+#### Network interface setup
 
 ```bash
 # List available network interfaces
@@ -32,7 +32,7 @@ sudo nmcli con add type ethernet \
 sudo nmcli con up sensor-network
 ```
 
-#### Network Optimization
+#### Network optimization
 
 ```bash
 # Increase receive buffer size for high-bandwidth sensors
@@ -44,7 +44,7 @@ echo "net.core.rmem_max=134217728" | sudo tee -a /etc/sysctl.conf
 echo "net.core.rmem_default=134217728" | sudo tee -a /etc/sysctl.conf
 ```
 
-### Time-Sensitive Networking (TSN)
+### Time-sensitive networking (TSN)
 
 For real-time communication requirements, configure TSN on supported hardware:
 
@@ -67,11 +67,11 @@ For real-time communication requirements, configure TSN on supported hardware:
   command: "ethtool -T {{ tsn_interface }}"
 ```
 
-## LiDAR Configuration
+## LiDAR configuration
 
 ### Velodyne LiDAR
 
-Velodyne LiDARs use UDP packets for data transmission over Ethernet. For hardware specifications and supported models, see [Velodyne Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#velodyne-3d-lidar-sensors).
+Velodyne LiDARs use UDP packets for data transmission over Ethernet. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -80,7 +80,7 @@ Velodyne LiDARs use UDP packets for data transmission over Ethernet. For hardwar
 sudo apt install ros-humble-velodyne
 ```
 
-#### ARM-Specific Configuration
+#### ARM-specific configuration
 
 For ARM platforms like NVIDIA Jetson:
 
@@ -123,7 +123,7 @@ Create a configuration file for your Velodyne sensor:
     frame_id: "velodyne"
 ```
 
-#### Launch File
+#### Launch file
 
 ```xml
 <!-- velodyne.launch.xml -->
@@ -141,7 +141,7 @@ Create a configuration file for your Velodyne sensor:
 
 ### Ouster LiDAR
 
-Ouster LiDARs provide both point cloud and IMU data. For hardware specifications and supported models, see [Ouster Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#ouster-3d-lidar-sensors).
+Ouster LiDARs provide both point cloud and IMU data. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -163,7 +163,7 @@ ouster_driver:
     timestamp_mode: "TIME_FROM_ROS_TIME"
 ```
 
-#### ARM-Specific DMA Optimization
+#### ARM-specific DMA optimization
 
 For ARM platforms, enable DMA transfer for better performance:
 
@@ -181,7 +181,7 @@ For ARM platforms, enable DMA transfer for better performance:
 
 ### Hesai LiDAR
 
-Hesai LiDARs are popular in autonomous vehicle applications. For hardware specifications and supported models, see [Hesai Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#hesai-3d-lidar-sensors).
+Hesai LiDARs are popular in autonomous vehicle applications. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -209,7 +209,7 @@ colcon build --packages-select hesai_ros_driver
 
 ### RoboSense LiDAR
 
-RoboSense LiDARs offer various models for different autonomous driving applications. For hardware specifications and supported models, see [RoboSense Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#robosense-3d-lidar-sensors).
+RoboSense LiDARs offer various models for different autonomous driving applications. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -240,7 +240,7 @@ colcon build --packages-select rslidar_sdk
 
 ### Leishen LiDAR
 
-Leishen provides cost-effective LiDAR solutions for autonomous vehicles. For hardware specifications and supported models, see [Leishen Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#leishen-3d-lidar-sensors).
+Leishen provides cost-effective LiDAR solutions for autonomous vehicles. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -269,7 +269,7 @@ colcon build --packages-select lslidar_driver
 
 ### Livox LiDAR
 
-Livox offers solid-state LiDAR technology with unique non-repetitive scanning patterns. For hardware specifications and supported models, see [Livox Hardware Information](../../hardware-configuration/Sensors-and-Actuators/lidars.md#livox-3d-lidar-sensors).
+Livox offers solid-state LiDAR technology with unique non-repetitive scanning patterns. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -292,9 +292,9 @@ sudo apt install ros-humble-livox-ros2-driver
     frame_id: "livox_frame"
 ```
 
-### Robin W Wide FOV LiDAR
+### Seyond Robin W LiDAR
 
-Robin W offers wide field of view LiDAR technology for comprehensive environment sensing. For hardware specifications and supported models, see [Robin W Hardware Information](../../hardware-configuration/Sensors-and-Actuators/index.md#robin-w-wide-fov-lidar).
+Robin W offers wide field of view LiDAR technology for comprehensive environment sensing. For hardware specifications and supported models, see [LiDARs](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/lidars/).
 
 #### Installation
 
@@ -318,11 +318,11 @@ Robin W offers wide field of view LiDAR technology for comprehensive environment
     max_range: 150.0
 ```
 
-## Camera Configuration
+## Camera configuration
 
-For camera hardware specifications and supported models, see [Camera Hardware Information](../../hardware-configuration/Sensors-and-Actuators/index.md).
+For camera hardware specifications and supported models, see [Camera Hardware Information](../../platform/sensors/index.md).
 
-### USB Cameras
+### USB cameras
 
 #### Installation
 
@@ -347,7 +347,7 @@ sudo apt install ros-humble-usb-cam
     camera_name: "front_camera"
 ```
 
-#### Udev Rules for Consistent Naming
+#### udev rules for consistent naming
 
 Create udev rules to ensure cameras always have the same device names:
 
@@ -366,11 +366,11 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-### GMSL Cameras
+### GMSL cameras
 
 GMSL (Gigabit Multimedia Serial Link) cameras are commonly used in automotive applications, especially on NVIDIA platforms.
 
-#### GMSL Configuration on AGX Orin
+#### GMSL configuration on AGX Orin
 
 ```bash
 # Enable GMSL cameras
@@ -381,7 +381,7 @@ echo "nvgmsl" | sudo tee -a /etc/modules-load.d/nvgmsl.conf
 v4l2-ctl -d /dev/video0 --set-fmt-video=width=1920,height=1080,pixelformat=YUYV
 ```
 
-#### GMSL Launch Configuration
+#### GMSL launch configuration
 
 ```yaml
 # ~/autoware_config/sensors/gmsl_config.yaml
@@ -395,7 +395,7 @@ gmsl_camera:
     framerate: 30.0
 ```
 
-#### GMSL Configuration on NVIDIA Platforms
+#### GMSL configuration on NVIDIA platforms
 
 ```bash
 # For NVIDIA platforms, GMSL cameras are typically accessed through V4L2
@@ -406,7 +406,7 @@ v4l2-ctl --list-devices
 v4l2-ctl -d /dev/video0 --list-formats-ext
 ```
 
-#### GStreamer Pipeline for GMSL
+#### GStreamer pipeline for GMSL
 
 ```python
 # Example GStreamer pipeline for GMSL camera
@@ -422,7 +422,7 @@ def create_gmsl_pipeline(sensor_id=0):
     )
 ```
 
-### GigE Vision Cameras
+### GigE Vision cameras
 
 GigE Vision cameras use Ethernet for data transmission.
 
@@ -433,7 +433,7 @@ GigE Vision cameras use Ethernet for data transmission.
 sudo apt install ros-humble-camera-aravis
 ```
 
-#### Network Configuration for GigE
+#### Network configuration for GigE
 
 ```bash
 # Set up jumbo frames for GigE cameras
@@ -459,11 +459,11 @@ sudo sysctl -w net.core.rmem_default=33554432
     packet_delay: 0
 ```
 
-## CAN Bus Configuration
+## CAN bus configuration
 
-CAN (Controller Area Network) is essential for vehicle control and telemetry. For CAN interface hardware information, see [CAN Bus Hardware Information](../../hardware-configuration/Sensors-and-Actuators/index.md).
+CAN (Controller Area Network) is essential for vehicle control and telemetry. For CAN interface hardware information, see [CAN Bus Hardware Information](../../platform/sensors/index.md).
 
-### SocketCAN Setup
+### SocketCAN setup
 
 ```bash
 # Install CAN utilities
@@ -475,7 +475,7 @@ sudo modprobe can_raw
 sudo modprobe vcan  # Virtual CAN for testing
 ```
 
-### Physical CAN Interface
+### Physical CAN interface
 
 ```bash
 # Configure CAN interface
@@ -486,7 +486,7 @@ sudo ip link set up can0
 ip -details -statistics link show can0
 ```
 
-#### ARM-Specific CAN Configuration
+#### ARM-specific CAN configuration
 
 For ARM platforms, configure CAN with optimized settings:
 
@@ -496,7 +496,7 @@ sudo ip link set can0 type can bitrate 500000 \
   sample-point 0.875 restart-ms 100
 ```
 
-### Virtual CAN for Testing
+### Virtual CAN for testing
 
 ```bash
 # Create virtual CAN interface
@@ -507,7 +507,7 @@ sudo ip link set up vcan0
 candump vcan0
 ```
 
-### CAN DBC File Configuration
+### CAN DBC file configuration
 
 ```yaml
 # ~/autoware_config/vehicle/can_config.yaml
@@ -525,7 +525,7 @@ candump vcan0
       - "STEERING_ANGLE"
 ```
 
-### Systemd Service for CAN
+### Systemd service for CAN
 
 Create a systemd service to automatically configure CAN interfaces:
 
@@ -562,13 +562,13 @@ sudo chmod +x /usr/local/bin/setup-can.sh
 sudo systemctl enable can-setup.service
 ```
 
-## GNSS/IMU Configuration
+## GNSS/IMU configuration
 
-For GNSS/IMU hardware specifications and supported models, see [GNSS/IMU Hardware Information](../../hardware-configuration/Sensors-and-Actuators/index.md).
+For GNSS/IMU hardware specifications and supported models, see [GNSS/IMU Hardware Information](../../platform/sensors/index.md).
 
-### GNSS Receivers
+### GNSS receivers
 
-#### Serial Port Configuration
+#### Serial port configuration
 
 ```bash
 # List serial ports
@@ -582,7 +582,7 @@ echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a9", SYMLI
   sudo tee /etc/udev/rules.d/99-gnss.rules
 ```
 
-#### NMEA Configuration
+#### NMEA configuration
 
 ```yaml
 # ~/autoware_config/sensors/gnss_config.yaml
@@ -595,7 +595,7 @@ echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a9", SYMLI
     publish_rate: 10.0
 ```
 
-### IMU Configuration
+### IMU configuration
 
 ```yaml
 # ~/autoware_config/sensors/imu_config.yaml
@@ -610,9 +610,9 @@ echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a9", SYMLI
     enable_magnetometer: false
 ```
 
-## Sensor Calibration
+## Sensor calibration
 
-### Time Synchronization
+### Time synchronization
 
 Accurate time synchronization is crucial for sensor fusion:
 
@@ -638,7 +638,7 @@ sudo systemctl enable ptp4l
 sudo systemctl start ptp4l
 ```
 
-### Sensor Launch Order
+### Sensor launch order
 
 Create a master launch file to ensure sensors start in the correct order:
 
@@ -668,7 +668,7 @@ Create a master launch file to ensure sensors start in the correct order:
 
 ## Troubleshooting
 
-### Network Issues
+### Network issues
 
 ```bash
 # Check if sensor is reachable
@@ -681,7 +681,7 @@ sudo tcpdump -i enp2s0 -n port 2368
 ethtool -S enp2s0 | grep -i drop
 ```
 
-### USB Issues
+### USB issues
 
 ```bash
 # List USB devices
@@ -694,7 +694,7 @@ cat /sys/kernel/debug/usb/devices
 sudo usbreset /dev/bus/usb/001/002
 ```
 
-### CAN Issues
+### CAN issues
 
 ```bash
 # Monitor CAN bus
@@ -707,7 +707,7 @@ ip -details -statistics link show can0
 cansend can0 123#DEADBEEF
 ```
 
-## Performance Considerations
+## Performance considerations
 
 - Use dedicated network interfaces for high-bandwidth sensors
 - Configure CPU affinity for sensor driver nodes
@@ -715,9 +715,9 @@ cansend can0 123#DEADBEEF
 - Use hardware time synchronization (PTP) when available
 - Monitor system resources with `htop` and `iotop`
 
-## Next Steps
+## Next steps
 
-- Proceed to [x86_64-based ECU Configuration](../x86_64-based_ECU/index.md) for Intel/AMD platforms
-- Or [ARM-based ECU Configuration](../ARM-based_ECU/index.md) for NVIDIA Jetson platforms
+- Proceed to [x86_64-based ECU Configuration](../x86-64-ecu/index.md) for Intel/AMD platforms
+- Or [ARM-based ECU Configuration](../arm-ecu/index.md) for NVIDIA Jetson platforms
 - Configure sensor calibration using Autoware's calibration tools
 - Set up sensor fusion parameters for optimal perception performance

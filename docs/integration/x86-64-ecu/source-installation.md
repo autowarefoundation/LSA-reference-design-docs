@@ -27,7 +27,10 @@
    ```bash
    git clone https://github.com/autowarefoundation/autoware.git
    cd autoware
+   git checkout 2.0.0
    ```
+
+   The `2.0.0` tag is the release that the [reference software stack](../../software/index.md#reference-software-stack) uses. The `main` branch has the latest changes, which are not tested with this guideline.
 
 2. If you are installing Autoware for the first time, you can automatically install the dependencies by using the provided Ansible script:
 
@@ -134,7 +137,7 @@
    colcon build --symlink-install --parallel-workers 1 --cmake-args -DCMAKE_BUILD_TYPE=Release
    ```
 
-## Autoware Build GUI
+## Autoware build GUI
 
 1. Install dependencies:
 
@@ -209,7 +212,7 @@
    ```
 
 
-## Network Configuration
+## Network configuration
 
 Enable localhost-only communication
 1. Enable multicast on lo

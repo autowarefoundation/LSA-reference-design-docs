@@ -1,4 +1,4 @@
-# Debian Package Creation
+# Debian package creation
 
 This guide covers creating Debian packages for Autoware components, enabling easy deployment and version management.
 
@@ -26,9 +26,9 @@ sudo apt install -y \
   fakeroot
 ```
 
-## Creating Debian Packages
+## Creating Debian packages
 
-### Single Package Creation
+### Single package creation
 
 Create a Debian package from a single ROS 2 package:
 
@@ -58,7 +58,7 @@ mv ../*.deb ~/debs/
 echo "Package created: ~/debs/${PACKAGE_NAME}_*.deb"
 ```
 
-### Batch Package Creation
+### Batch package creation
 
 Process multiple packages in a workspace:
 
@@ -101,9 +101,9 @@ done
 echo "Packages created in: $OUTPUT_DIR"
 ```
 
-## Advanced Package Configuration
+## Advanced package configuration
 
-### Custom Control File
+### Custom control file
 
 Create custom package metadata:
 
@@ -132,7 +132,7 @@ Description: Custom sensor driver for Autoware
  used in Autoware autonomous driving stack.
 ```
 
-### Post-Installation Scripts
+### Post-installation scripts
 
 Add post-install configuration:
 
@@ -172,9 +172,9 @@ esac
 exit 0
 ```
 
-## Repository Management
+## Repository management
 
-### Creating Local APT Repository
+### Creating local APT repository
 
 Set up a local repository for your packages:
 
@@ -217,7 +217,7 @@ echo "deb [trusted=yes] file://$REPO_BASE $DIST $COMPONENT" | \
 sudo apt update
 ```
 
-### Publishing to Remote Repository
+### Publishing to remote repository
 
 Upload packages to a remote APT repository:
 
@@ -243,9 +243,9 @@ apt-ftparchive release dists/jammy > dists/jammy/Release
 EOF
 ```
 
-## Package Versioning
+## Package versioning
 
-### Semantic Versioning
+### Semantic versioning
 
 Follow semantic versioning for packages:
 
@@ -259,7 +259,7 @@ dch -a "Added feature X"
 dch -a "Fixed bug Y"
 ```
 
-### Automated Version Management
+### Automated version management
 
 ```python
 #!/usr/bin/env python3
@@ -291,9 +291,9 @@ if __name__ == "__main__":
     update_package_version(sys.argv[1], sys.argv[2])
 ```
 
-## Multi-Architecture Builds
+## Multi-architecture builds
 
-### Cross-Compilation Setup
+### Cross-compilation setup
 
 Build packages for different architectures:
 
@@ -310,7 +310,7 @@ export CXX=aarch64-linux-gnu-g++
 export CMAKE_TOOLCHAIN_FILE=/opt/ros/humble/share/ros_cross_compile/cmake/toolchains/aarch64.cmake
 ```
 
-### Docker-Based Multi-Arch Build
+### Docker-based multi-arch build
 
 ```dockerfile
 # Dockerfile.multiarch
@@ -355,9 +355,9 @@ docker buildx build --platform linux/amd64 \
     -f Dockerfile.multiarch .
 ```
 
-## Package Testing
+## Package testing
 
-### Installation Testing
+### Installation testing
 
 ```bash
 #!/bin/bash
@@ -385,7 +385,7 @@ docker exec $TEST_CONTAINER bash -c "
 docker rm -f $TEST_CONTAINER
 ```
 
-### Integration Testing
+### Integration testing
 
 ```yaml
 # .gitlab-ci.yml snippet
@@ -402,7 +402,7 @@ test-packages:
 
 ## Troubleshooting
 
-### Common Issues
+### Common issues
 
 1. **Missing Dependencies**
    ```bash
@@ -431,7 +431,7 @@ test-packages:
    apt-cache policy package-name
    ```
 
-## Best Practices
+## Best practices
 
 1. **Dependency Management**: Specify exact versions for critical dependencies
 2. **Testing**: Always test packages in clean environments

@@ -1,10 +1,10 @@
-# ARM-based ECU Configuration
+# ARM-based ECU configuration
 
 Deploy Autoware on ARM platforms, focusing on NVIDIA Jetson and AGX Orin for LSA vehicles.
 
-## System Preparation
+## System preparation
 
-### CUDA Toolkit Installation
+### CUDA toolkit installation
 
 #### For NVIDIA AGX Orin
 
@@ -37,7 +37,7 @@ sudo jtop
 cat /etc/nv_tegra_release
 ```
 
-#### For Other ARM64 Platforms
+#### For other ARM64 platforms
 
 For ARM64 platforms other than NVIDIA Jetson:
 - Check the manufacturer's product specifications or manual for CUDA support
@@ -49,11 +49,11 @@ For ARM64 platforms other than NVIDIA Jetson:
 - Xavier Series: JetPack 5.1 or later
 - Nano/TX2: Check NVIDIA's compatibility matrix
 
-## Platform-Specific Optimizations
+## Platform-specific optimizations
 
-### NVIDIA AGX Orin Configuration
+### NVIDIA AGX Orin configuration
 
-#### Power Management
+#### Power management
 Configure power modes based on deployment requirements:
 
 ```bash
@@ -66,7 +66,7 @@ sudo nvpmodel -m 1  # 30W mode
 sudo jetson_clocks --restore
 ```
 
-#### Memory Configuration
+#### Memory configuration
 Optimize memory allocation for Autoware workloads:
 
 ```bash
@@ -80,9 +80,9 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
 
-### Hardware Acceleration Setup
+### Hardware acceleration setup
 
-#### Enable DLA (Deep Learning Accelerator)
+#### Enable DLA (deep learning accelerator)
 ```yaml
 # ansible/roles/agx_orin_dla/tasks/main.yml
 ---
@@ -96,9 +96,9 @@ sudo swapon /swapfile
     - 'TF_ENABLE_TENSORRT_DLA=1'
 ```
 
-## Performance Tuning
+## Performance tuning
 
-### CPU Governor Settings
+### CPU governor settings
 ```bash
 # Set performance governor for all cores
 for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
@@ -109,7 +109,7 @@ done
 echo 'GOVERNOR="performance"' | sudo tee /etc/default/cpufrequtils
 ```
 
-### GPU Optimization
+### GPU optimization
 ```yaml
 # ansible/roles/gpu_optimization/tasks/main.yml
 ---
@@ -129,9 +129,9 @@ echo 'GOVERNOR="performance"' | sudo tee /etc/default/cpufrequtils
     line: 'CUDA_DEVICE_ORDER=PCI_BUS_ID'
 ```
 
-## Storage Optimization
+## Storage optimization
 
-### NVMe Configuration for High-Speed Logging
+### NVMe configuration for high-speed logging
 
 ```yaml
 # ansible/roles/storage_optimization/tasks/main.yml
@@ -147,7 +147,7 @@ echo 'GOVERNOR="performance"' | sudo tee /etc/default/cpufrequtils
     dest: /etc/logrotate.d/autoware
 ```
 
-### SD Card Optimization (Jetson Nano/Xavier NX)
+### SD card optimization (Jetson Nano/Xavier NX)
 ```bash
 # Reduce SD card wear
 echo "vm.swappiness=10" | sudo tee -a /etc/sysctl.conf
@@ -157,9 +157,9 @@ echo "vm.vfs_cache_pressure=50" | sudo tee -a /etc/sysctl.conf
 echo "tmpfs /tmp tmpfs defaults,noatime,mode=1777 0 0" | sudo tee -a /etc/fstab
 ```
 
-## Monitoring and Debugging
+## Monitoring and debugging
 
-### Jetson-Specific Monitoring
+### Jetson-specific monitoring
 
 ```bash
 # Real-time system monitoring
@@ -172,7 +172,7 @@ tegrastats
 cat /sys/devices/virtual/thermal/thermal_zone*/temp
 ```
 
-### Performance Profiling
+### Performance profiling
 ```bash
 # Profile Autoware with Nsight Systems
 nsys profile -t cuda,nvtx,osrt,cudnn,cublas \
@@ -185,6 +185,6 @@ ncu --target-processes all \
   ros2 run perception_node perception_node
 ```
 
-## Next Steps
+## Next steps
 
-See [Sensor Configuration Guide](../sensor-configuration/index.md) for detailed sensor setup
+See [Sensor Configuration Guide](../sensors/index.md) for detailed sensor setup
