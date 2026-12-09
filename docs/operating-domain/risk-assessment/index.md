@@ -1,15 +1,17 @@
-# Risk Assessment
+# Risk assessment
 
-This section provides the risk assessment for low-speed autonomy vehicles. The risk assessments are conducted at two levels. The first one is conducted on the functional level, named Automotive Safety Integrity Level and shortened as ASIL, in order to prevent hazards due to system malfunctions or hardware/software failures. The second one is the system level, named Safety Of The Intended Functionality and shortened as SOTIF, to prevent hazards due to functional insufficiencies or performance limitations.
+This section gives the risk assessment of the campus shuttle. It has two parts:
 
-|           | ASIL HARA  (ISO 26262) | SOTIF HARA  (ISO 21448) |
-|-----------|--------------------|-------------------|
-| Primary Goal | Prevent hazards due to system malfunctions or hardware/software failures. | Prevent hazards due to functional insufficiencies or performance limitations. |
-| Hazard Source | Component failures (e.g., a brake sensor fails). | Limitations of the intended function (e.g., the system fails to detect a pedestrian in a specific environment). |
-| Hazardous Event | An event caused by a component or system failure (e.g., unintended braking due to a software bug). | An event caused by a limitation of the ADS's capabilities (e.g., a collision because the ADS couldn't handle a complex traffic scenario). |
-| Methodology | Fault Tree Analysis (FTA), Failure Mode and Effects Analysis (FMEA). | Scenario-based analysis, trigger condition analysis. |
-| Scope | E/E system failures and their effects on safety. | The ADS's intended function and its performance in various operational contexts (ODD). |
-| Output | Safety Goals to avoid unreasonable risk from malfunctions. | Safety Goals to avoid unreasonable risk from functional insufficiencies. |
+- The [ASIL assessment](ASIL/index.md) looks at hazards from faults of the hardware and the software, with the Hazard Analysis and Risk Assessment (HARA) of ISO 26262.
+- The [SOTIF assessment](SOTIF/index.md) looks at hazards from limits of the intended function, for example a pedestrian that the perception does not detect, with ISO 21448.
 
-- [ASIL Assessment](ASIL/index.md): Assessment for ASIL using HARA process. 
-- [SOTIF Assessment](SOTIF/index.md): Assessment for SOTIF using HARA process.
+|                 | ASIL assessment (ISO 26262)                                  | SOTIF assessment (ISO 21448)                                          |
+| --------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Goal            | Prevent hazards from faults of the system                    | Prevent hazards from limits of the intended function                  |
+| Source of hazards | A failed component, for example a brake sensor             | A limit of a function, for example the detection of a small animal    |
+| Methods         | HARA, fault tree analysis (FTA), and failure mode and effects analysis (FMEA) | Scenario analysis and the analysis of triggering conditions |
+| Output          | Safety goals with an ASIL                                    | Triggering conditions, measures, and acceptance criteria               |
+
+[ISO 22737](https://www.iso.org/standard/73767.html) gives the requirements for low-speed automated driving systems on predefined routes. The campus shuttle follows its requirements for the operating domain, the minimal risk condition, and the remote support.
+
+Both assessments are preliminary. A deployment must review them for its vehicle, its campus, and its routes.
