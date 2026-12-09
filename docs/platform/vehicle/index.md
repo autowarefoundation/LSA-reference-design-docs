@@ -1,6 +1,6 @@
 # Vehicle
 
-This page describes the reference chassis of the campus shuttle.
+This page describes the reference chassis of the campus shuttle, and the requirements of its drive-by-wire system.
 
 ## Specification
 
@@ -37,22 +37,25 @@ This page describes the reference chassis of the campus shuttle.
 | Turn radius      | 4 m or more       |
 | Slope            | 20 degrees        |
 
-## Electrical and electronic architecture
+## Drive-by-wire
 
-The electrical and electronic architecture (EEA) separates the autonomy from the vehicle. Autoware runs on the HPC, and the [safety island](../safety-island.md) is the only autonomy node on the vehicle bus.
+Autoware sends its commands to the vehicle through a vehicle interface package. For how to make one, see [Creating a vehicle interface](https://autowarefoundation.github.io/autoware-documentation/main/tutorials/integrating-autoware/creating-vehicle-interface-package/vehicle-interface/). The campus shuttle uses the type A interface: the drive-by-wire system takes a target velocity or acceleration and a target steering angle.
 
-{{ diagram("../images/eea.svg", "The electrical and electronic architecture of the campus shuttle.") }}
+| Requirement             | Value                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| Bus                     | CAN, with [`ros2_socketcan`](https://github.com/autowarefoundation/ros2_socketcan). CAN FD when a [safety island](../safety-island.md) sends the commands. |
+| Longitudinal command    | Target velocity and acceleration, from 0 to the maximum speed. The shuttle can also hold a stop.      |
+| Lateral command         | Target steering tire angle, and optionally the steering rate                                          |
+| Other commands          | Gear (drive, reverse, park), turn indicators, hazard lights, and doors                                |
+| Status reports          | Velocity, steering tire angle, gear, control mode (manual or autonomous), turn indicators, hazard lights, and doors, at 50 Hz or more |
+| Command rate            | 30 Hz or more. The control of Autoware runs at 30 Hz by default.                                       |
+| Command timeout         | The vehicle stops safely when it gets no command for 0.5 s.                                           |
+| Manual override         | The brake pedal, the steering wheel, and the emergency stop button override Autoware at any time. The control mode report changes to manual. |
+| Limits                  | The drive-by-wire system limits the speed, the acceleration, the steering angle, and the steering rate. It does not depend on Autoware for these limits. |
 
-| Link                         | Bus                                   | Notes                                                                |
-| ---------------------------- | ------------------------------------- | -------------------------------------------------------------------- |
-| LiDARs to the HPC            | Ethernet                              | Time synchronized with PTP                                           |
-| Cameras to the HPC           | GMSL                                  | Hardware trigger, or PTP time stamps                                 |
-| GNSS/IMU to the HPC          | USB, serial, or Ethernet              | PPS to the HPC for the time                                          |
-| HPC to the safety island     | Ethernet, with E2E protection         | Trajectory, heartbeat at 100 Hz, and capabilities                    |
-| Safety island to the vehicle | CAN FD                                | Commands to the drive-by-wire, and the status of the vehicle         |
-| Emergency stop button        | Hardwired                             | Acts on the brake without any ECU                                    |
+Find the limits of the vehicle before you tune the controllers: the lowest speed that it can hold, the delay of the brake, and the steering range on each side. The [NTU golf cart](../ntu-golf-cart.md#vehicle-control-unit) shows why: its vehicle control unit does not drive slower than 0.8 m/s, and its right steering stops at about 22 degrees.
 
-The HPC has no direct connection to the vehicle bus. It gets the status of the vehicle from the safety island. The HPC also has 5G and V2X for the remote operator and for the traffic lights of the campus.
+For how the drive-by-wire system connects to the ECUs, see [Electrical and electronic architecture](../index.md#electrical-and-electronic-architecture).
 
 ## Reference
 

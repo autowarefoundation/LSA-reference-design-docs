@@ -4,4 +4,5 @@ nav:
   - Compute: compute
   - Sensors: sensors
   - Safety island: safety-island.md
+  - NTU golf cart: ntu-golf-cart.md
   - Platform options: options.md

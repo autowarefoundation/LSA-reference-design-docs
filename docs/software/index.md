@@ -122,7 +122,7 @@ NEWSLab at National Taiwan University develops [autonomous driving for an electr
 | Autoware       | 1.5.0, on ROS 2 Humble                                                                         |
 | Compute        | Two NVIDIA Jetson AGX Orin computers on one LAN. An Advantech AFE-R750 runs Autoware. A Jetson AGX Orin developer kit runs the stereo camera and the CAN vehicle interface. |
 | Sensors        | Velodyne VLP-32C and Seyond Falcon LiDARs, u-blox ZED-F9P GNSS, three TIER IV GMSL cameras, and a ZED X stereo camera whose IMU is used |
-| Vehicle        | A Turing Drive vehicle control unit (VCU) over CAN at 500 kbit/s                               |
+| Vehicle        | A Turing Drive vehicle control unit (VCU) over CAN at 500 kbit/s. For the hardware, see [Platform](../platform/ntu-golf-cart.md). |
 | Localization   | NDT with a CUDA scan matcher, and the GNSS pose for the initial position. Indoors, a reflective board gives the initial pose. |
 | Perception     | Off by default, so the driver detects the obstacles. When it is on, it uses LiDAR mode, with CenterPoint and a clustering detector. |
 | Planning       | A reduced preset on its current routes, indoors and outdoors. These routes have no crosswalks, traffic lights, or intersections. The default preset is used in the simulation. |
