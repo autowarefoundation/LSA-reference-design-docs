@@ -1,4 +1,4 @@
 nav:
   - index.md
-  - x86_64
-  - ARM
+  - x86-64 ECUs: x86-64
+  - ARM ECUs: arm

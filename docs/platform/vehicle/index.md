@@ -1,8 +1,8 @@
-# Chassis Design
+# Vehicle
 
-The page suggests the reference chassis for the Low Speed Autonomy.
+This page describes the reference chassis of the campus shuttle.
 
-## Vehicle Spec
+## Specification
 
 * Dimension:
 
@@ -10,7 +10,7 @@ The page suggests the reference chassis for the Low Speed Autonomy.
 | ---------------- | ----------------- |-------------- |
 |                  | Wheel base (mm)   | Dimension (mm)|
 | Length           | 2500              | 3500          |
-| Heigh            |                   | 2500          |
+| Height           |                   | 2500          |
 | Width            |                   | 1500          |
 
 * Power Train
@@ -21,7 +21,7 @@ The page suggests the reference chassis for the Low Speed Autonomy.
 | Range            | 200 km            |
 | Voltage          | 96 V              |
 
-* Steering (Only support Two-Wheel Drive, 2WD)
+* Steering (two-wheel steering, with four-wheel steering as an option)
 
 |                  | Reference Design  |
 | ---------------- | ----------------- |
@@ -32,16 +32,29 @@ The page suggests the reference chassis for the Low Speed Autonomy.
 
 |                  | Reference Design  |
 | ---------------- | ----------------- |
-| Speed            | <20 kph (5,10,15) |
-| Payload          | 500 - 1000KG      |
-| Turn Radius      | > 4M              |
-| Slope            | 20 (degree)       |
+| Speed            | Less than 20 km/h. Autoware limits it to 15 km/h. |
+| Payload          | 500 to 1000 kg    |
+| Turn radius      | 4 m or more       |
+| Slope            | 20 degrees        |
 
-## Electronical/Electric Architecture, EEA
+## Electrical and electronic architecture
 
-![LSA EEA Design](images/LSA_EEA.png)
+The electrical and electronic architecture (EEA) separates the autonomy from the vehicle. Autoware runs on the HPC, and the [safety island](../safety-island.md) is the only autonomy node on the vehicle bus.
+
+{{ diagram("../images/eea.svg", "The electrical and electronic architecture of the campus shuttle.") }}
+
+| Link                         | Bus                                   | Notes                                                                |
+| ---------------------------- | ------------------------------------- | -------------------------------------------------------------------- |
+| LiDARs to the HPC            | Ethernet                              | Time synchronized with PTP                                           |
+| Cameras to the HPC           | GMSL                                  | Hardware trigger, or PTP time stamps                                 |
+| GNSS/IMU to the HPC          | USB, serial, or Ethernet              | PPS to the HPC for the time                                          |
+| HPC to the safety island     | Ethernet, with E2E protection         | Trajectory, heartbeat at 100 Hz, and capabilities                    |
+| Safety island to the vehicle | CAN FD                                | Commands to the drive-by-wire, and the status of the vehicle         |
+| Emergency stop button        | Hardwired                             | Acts on the brake without any ECU                                    |
+
+The HPC has no direct connection to the vehicle bus. It gets the status of the vehicle from the safety island. The HPC also has 5G and V2X for the remote operator and for the traffic lights of the campus.
 
 ## Reference
 
-* [AWF Reference Design Discussion (Excel)](AWFRefDesignWG_Chassis.xlsx)
+* [AWF Reference Design Discussion (Excel)](https://github.com/autowarefoundation/LSA-reference-design-docs/blob/main/docs/platform/vehicle/AWFRefDesignWG_Chassis.xlsx)
 * [Reference Drawing (PDF)](ReferenceDrawingV2.pdf)

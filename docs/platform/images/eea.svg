@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="lsa-eea-title">
+  <title id="lsa-eea-title">The electrical and electronic architecture of the campus shuttle. The LiDARs, the cameras, and the GNSS/IMU connect to the HPC, which runs Autoware. The HPC sends its trajectory to the safety island over Ethernet with E2E protection. The safety island has its own sensors and a wired joystick, and it is the only autonomy node on the vehicle bus. The vehicle bus, CAN FD, connects the steering, the brake, the motors, the battery, the DC-DC converter, the charger, and the body ECU. The emergency stop button is hardwired to the brake.</title>
+  <style data-aw-standalone="">svg { --aw-c-crimson: var(--aw-crimson); --aw-c-cyan: #0098c7; --aw-c-green: #00a352; --aw-c-indigo: var(--aw-indigo); --aw-crimson: #dc143c; --aw-cyan: #00c8ff; --aw-d-accent: var(--aw-c-cyan); --aw-d-bg: color-mix(in srgb, var(--aw-c-indigo) 2%, var(--md-default-bg-color)); --aw-d-fg: var(--md-default-fg-color); --aw-d-group: color-mix(in srgb, var(--aw-c-indigo) 6%, var(--md-default-bg-color)); --aw-d-group-stroke: color-mix(in srgb, var(--aw-c-indigo) 25%, transparent); --aw-d-line: #8d90a3; --aw-d-muted: var(--md-default-fg-color--light); --aw-d-node: var(--md-default-bg-color); --aw-d-node-stroke: color-mix(in srgb, var(--aw-c-indigo) 45%, transparent); --aw-halo-opacity: 0.22; --aw-heading-font-family: Outfit, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; --aw-indigo: #3f2ee3; --md-default-bg-color: #fff; --md-default-fg-color: #000000de; --md-default-fg-color--light: #0000008c; font-family: var(--aw-heading-font-family); background-color: var(--aw-d-bg, #fff); } .aw-d-arrow {
+  fill: var(--aw-d-line);
+} .aw-d-arrow--accent {
+  fill: var(--aw-d-accent);
+} .box {
+  fill: var(--aw-d-node);
+  stroke: var(--aw-d-node-stroke);
+  stroke-width: 1.5;
+} .box.primary {
+  fill: url("#aw-grad-primary");
+  stroke: none;
+} .box.warn {
+  fill: color-mix(in srgb, var(--aw-crimson) 10%, var(--aw-d-bg));
+  stroke: color-mix(in srgb, var(--aw-c-crimson) 70%, transparent);
+} .box.muted {
+  fill: color-mix(in srgb, var(--aw-d-fg) 5%, var(--aw-d-bg));
+  stroke: color-mix(in srgb, var(--aw-d-fg) 20%, transparent);
+} .box.ext {
+  fill: none;
+  stroke: var(--aw-d-line);
+  stroke-dasharray: 6 5;
+} .group {
+  fill: var(--aw-d-group);
+  stroke: var(--aw-d-group-stroke);
+  stroke-width: 1.5;
+} text {
+  font-size: 14px;
+  fill: var(--aw-d-fg);
+} .lbl {
+  font-weight: 600;
+} .sub {
+  font-size: 12px;
+  fill: var(--aw-d-muted);
+} .ttl {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--aw-d-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+} .on-primary {
+  fill: #fff;
+} .on-primary.sub {
+  fill: #ffffffc7;
+} .edge-lbl {
+  font-size: 12px;
+  fill: var(--aw-d-muted);
+  paint-order: stroke;
+  stroke: var(--aw-d-bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+} .edge {
+  fill: none;
+  stroke: var(--aw-d-line);
+  stroke-width: 1.6;
+  marker-end: url("#aw-arrow");
+} .edge.accent {
+  stroke: var(--aw-d-accent);
+  stroke-width: 2;
+  marker-end: url("#aw-arrow-accent");
+} .edge.dash {
+  stroke-dasharray: 6 5;
+} .edge.plain {
+  marker-end: none;
+} .aw-d-arrow--route {
+  fill: var(--aw-c-green);
+} .bound {
+  fill: none;
+  stroke: var(--aw-cyan);
+  stroke-width: 2.5;
+} .bound.alt {
+  stroke: #ff7076;
+} .route {
+  fill: none;
+  stroke: var(--aw-c-green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  marker-end: url("#aw-arrow-route");
+} .route.plain {
+  marker-end: none;
+} .aw-dot {
+  fill: var(--aw-d-fg);
+  opacity: 0.12;
+} .dots {
+  fill: url("#aw-dots");
+} .halo {
+  fill: url("#aw-grad-halo");
+  opacity: var(--aw-halo-opacity);
+}</style>
+  <defs data-aw-standalone=""><marker
+      id="aw-arrow"
+      viewBox="0 0 10 10"
+      refX="8.5"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path class="aw-d-arrow" d="M0,0.5 L10,5 L0,9.5 z" />
+    </marker><marker
+      id="aw-arrow-accent"
+      viewBox="0 0 10 10"
+      refX="8.5"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path class="aw-d-arrow aw-d-arrow--accent" d="M0,0.5 L10,5 L0,9.5 z" />
+    </marker><marker
+      id="aw-arrow-route"
+      viewBox="0 0 10 10"
+      refX="7"
+      refY="5"
+      markerWidth="4.5"
+      markerHeight="4.5"
+      orient="auto-start-reverse"
+    >
+      <path class="aw-d-arrow aw-d-arrow--route" d="M0,0.5 L10,5 L0,9.5 z" />
+    </marker><pattern id="aw-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle class="aw-dot" cx="2" cy="2" r="1.1" />
+    </pattern><radialGradient id="aw-grad-halo">
+      <stop offset="0" stop-color="#3f2ee3" stop-opacity="1" />
+      <stop offset="1" stop-color="#3f2ee3" stop-opacity="0" />
+    </radialGradient><linearGradient id="aw-grad-primary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f2ee3" />
+      <stop offset="1" stop-color="#2a6df2" />
+    </linearGradient></defs>
+
+  <rect class="dots" x="0" y="0" width="960" height="600"/>
+  <circle class="halo" cx="480" cy="190" r="170"/>
+
+  <!-- Autoware sensors -->
+  <text class="ttl" x="24" y="18" dominant-baseline="central">Autoware sensors</text>
+  <rect class="box muted" x="24" y="32" width="168" height="56" rx="12"/>
+  <text class="lbl" x="108" y="52" text-anchor="middle" dominant-baseline="central">Main LiDAR</text>
+  <text class="sub" x="108" y="71" text-anchor="middle" dominant-baseline="central">Roof, 360 degrees</text>
+  <rect class="box muted" x="210" y="32" width="168" height="56" rx="12"/>
+  <text class="lbl" x="294" y="52" text-anchor="middle" dominant-baseline="central">Near-range LiDAR</text>
+  <text class="sub" x="294" y="71" text-anchor="middle" dominant-baseline="central">Front</text>
+  <rect class="box muted" x="396" y="32" width="168" height="56" rx="12"/>
+  <text class="lbl" x="480" y="52" text-anchor="middle" dominant-baseline="central">Near-range LiDAR</text>
+  <text class="sub" x="480" y="71" text-anchor="middle" dominant-baseline="central">Rear</text>
+  <rect class="box muted" x="582" y="32" width="168" height="56" rx="12"/>
+  <text class="lbl" x="666" y="52" text-anchor="middle" dominant-baseline="central">Cameras</text>
+  <text class="sub" x="666" y="71" text-anchor="middle" dominant-baseline="central">Front, left, right</text>
+  <rect class="box muted" x="768" y="32" width="168" height="56" rx="12"/>
+  <text class="lbl" x="852" y="52" text-anchor="middle" dominant-baseline="central">GNSS/IMU</text>
+  <text class="sub" x="852" y="71" text-anchor="middle" dominant-baseline="central">RTK, two antennas</text>
+
+  <path class="edge plain accent" d="M108 88 V170 H210"/>
+  <path class="edge plain accent" d="M294 88 V130"/>
+  <path class="edge plain accent" d="M480 88 V130"/>
+  <path class="edge plain dash" d="M666 88 V130"/>
+  <path class="edge plain" d="M852 88 V170 H750"/>
+
+  <!-- HPC -->
+  <rect class="box primary" x="210" y="130" width="540" height="84" rx="18"/>
+  <text class="lbl on-primary" x="480" y="154" text-anchor="middle" dominant-baseline="central">HPC: NVIDIA Jetson AGX Orin</text>
+  <text class="sub on-primary" x="480" y="174" text-anchor="middle" dominant-baseline="central">Autoware: localization, perception, planning, control</text>
+  <text class="sub on-primary" x="480" y="193" text-anchor="middle" dominant-baseline="central">5G and V2X for the remote operator and the traffic lights</text>
+
+  <!-- HPC to the safety island -->
+  <path class="edge plain accent" d="M480 214 V278"/>
+  <text class="edge-lbl" x="480" y="246" text-anchor="middle" dominant-baseline="central">Ethernet, E2E</text>
+
+  <!-- Safety island -->
+  <rect class="group" x="320" y="278" width="320" height="96" rx="16"/>
+  <text class="ttl" x="340" y="300" dominant-baseline="central">Safety island</text>
+  <text class="lbl" x="340" y="325" dominant-baseline="central">NXP S32Z2, FreeRTOS and nano-ros</text>
+  <text class="sub" x="340" y="347" dominant-baseline="central">Command gate, MRM, AEB, fallback control</text>
+
+  <rect class="box muted" x="24" y="290" width="250" height="72" rx="12"/>
+  <text class="lbl" x="149" y="312" text-anchor="middle" dominant-baseline="central">Island sensors</text>
+  <text class="sub" x="149" y="332" text-anchor="middle" dominant-baseline="central">Forward camera, 5 ultrasonic,</text>
+  <text class="sub" x="149" y="348" text-anchor="middle" dominant-baseline="central">IMU/GNSS</text>
+  <path class="edge plain" d="M274 326 H320"/>
+
+  <rect class="box ext" x="686" y="290" width="250" height="72" rx="12"/>
+  <text class="lbl" x="811" y="316" text-anchor="middle" dominant-baseline="central">Wired joystick</text>
+  <text class="sub" x="811" y="336" text-anchor="middle" dominant-baseline="central">Local control by the attendant</text>
+  <path class="edge plain dash" d="M686 326 H640"/>
+
+  <!-- Vehicle bus -->
+  <path class="route plain" d="M480 374 V420"/>
+  <path class="route plain" d="M40 420 H920"/>
+  <text class="ttl" x="40" y="406" dominant-baseline="central">Vehicle bus, CAN FD</text>
+
+  <path class="route plain" d="M84 420 V450 M216 420 V450 M348 420 V450 M480 420 V450 M612 420 V450 M744 420 V450 M876 420 V450"/>
+  <rect class="box" x="22" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="84" y="470" text-anchor="middle" dominant-baseline="central">Steering</text>
+  <text class="sub" x="84" y="489" text-anchor="middle" dominant-baseline="central">Drive-by-wire</text>
+  <rect class="box" x="154" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="216" y="470" text-anchor="middle" dominant-baseline="central">Brake</text>
+  <text class="sub" x="216" y="489" text-anchor="middle" dominant-baseline="central">Drive-by-wire</text>
+  <rect class="box" x="286" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="348" y="470" text-anchor="middle" dominant-baseline="central">Motors 1 and 2</text>
+  <text class="sub" x="348" y="489" text-anchor="middle" dominant-baseline="central">Traction</text>
+  <rect class="box muted" x="418" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="480" y="470" text-anchor="middle" dominant-baseline="central">BMS</text>
+  <text class="sub" x="480" y="489" text-anchor="middle" dominant-baseline="central">96 V battery</text>
+  <rect class="box muted" x="550" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="612" y="478" text-anchor="middle" dominant-baseline="central">DC-DC</text>
+  <rect class="box muted" x="682" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="744" y="478" text-anchor="middle" dominant-baseline="central">Charger</text>
+  <rect class="box" x="814" y="450" width="124" height="56" rx="12"/>
+  <text class="lbl" x="876" y="470" text-anchor="middle" dominant-baseline="central">Body ECU</text>
+  <text class="sub" x="876" y="489" text-anchor="middle" dominant-baseline="central">Doors, lights, AVAS</text>
+
+  <!-- Emergency stop -->
+  <rect class="box warn" x="24" y="530" width="200" height="50" rx="12"/>
+  <text class="lbl" x="124" y="555" text-anchor="middle" dominant-baseline="central">Emergency stop button</text>
+  <path class="bound alt" d="M224 555 H250 V506"/>
+
+  <!-- Legend -->
+  <path class="edge plain accent" d="M440 544 H480"/>
+  <text class="sub" x="488" y="544" dominant-baseline="central">Ethernet</text>
+  <path class="edge plain dash" d="M570 544 H610"/>
+  <text class="sub" x="618" y="544" dominant-baseline="central">GMSL</text>
+  <path class="route plain" d="M690 544 H730"/>
+  <text class="sub" x="738" y="544" dominant-baseline="central">CAN FD</text>
+  <path class="edge plain" d="M440 570 H480"/>
+  <text class="sub" x="488" y="570" dominant-baseline="central">Other I/O</text>
+  <path class="bound alt" d="M570 570 H610"/>
+  <text class="sub" x="618" y="570" dominant-baseline="central">Hardwired</text>
+</svg>

@@ -1,45 +1,45 @@
-# X86-based ECUs
+# x86-64 ECUs
 
-The page lists the X86-bsaed ECUs being tested for LSA, which can meet the computation capacity requirement of LSA but does not overprovision the resource requirements.
+This page lists x86-64 ECUs that community members tested for low-speed vehicles. They have enough compute for the campus shuttle, without too much headroom.
 
-Another page on [Autoware Document](https://autowarefoundation.github.io/autoware-documentation/main/reference-hw/ad-computers/) lists the ECUs being for other use scenarios.
+The [AD computers](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/reference-hw/ad-computers/) page of the Autoware documentation lists ECUs for other uses.
 
-(Candidates of the ECUs to be used by the LSA in the alphabetical order)
+The vendors are in alphabetical order.
 
-## **ADLINK In-Vehicle Computers**
+## ADLINK
 
 ![ad_comp-adlink.png](images/ad_comp-adlink.png)
 
-ADLINK solutions which is used for autonomous driving and tested by one or more community members are listed below:
+These ADLINK computers are for autonomous driving. The table shows which ones community members tested with Autoware.
 
   <!-- cspell: ignore Altra BLUEBOX Grms Quadro Vecow vecow -->
 
-| Supported Products List         | CPU                                    | GPU                      | RAM, Interfaces                                                                                    | Environmental                                                                                  | Autoware Tested (Y/N) |
+| Product                         | CPU                                    | GPU                      | RAM, Interfaces                                                                                    | Environmental                                                                                  | Tested with Autoware  |
 | ------------------------------- | -------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------- |
 | ADM-AL30                        | Intel® 13/12th Gen Core™ I processor | Nvidia RTX 4000 SFF Ada  | 128GB RAM, Serial, USB, Automotive Ethernet (Base-T1), 10G Ethernet, CAN 2.0/ CAN-FD, M.2/SATA SSD | 9~36 VDC, E-Mark, 7637-2, IEC 60068-2-64: Operating: 5Grms, random, 5-500Hz, 3 axes (with SSD) | Y                     |
 | AVA-3510                        | Intel® Xeon® E-2278GE                | Dual MXM RTX 5000        | 64GB RAM,CAN, USB, 10G Ethernet, DIO, Hot-Swap SSD, USIM                                           | 9~36 VDC, MIL-STD-810H,ISO 7637-2                                                              | Y                     |
 
 Link to company website is [here.](https://www.adlinktech.com/en/Connected-Autonomous-Vehicle-Solutions)
 
-## **Advantech In-Vehicle Computers**
+## Advantech
 
 ![Advantech AD Computers](https://github.com/user-attachments/assets/0798fc0d-e799-4c54-8f81-dfe98466e726)
 
 Advantech's autonomous driving and robotic computers are of compact size, with GMSL camera and other sensor data available at ROS level.
 
-| Supported Products List | CPU | GPU | RAM, Interfaces | Environmental | Autoware Tested (Y/N) |
+| Product                 | CPU | GPU | RAM, Interfaces | Environmental | Tested with Autoware  |
 | --- | --- | --- | --- | --- |--- |
 | **AFE-R760** (system, but the board  AFE-R360 is also avaialbe)|Intel® Core™ Ultra 7/5 Processors|(Optional) MXM-type RTX A2000/A4500/5000Ada| <ul><li>4 GMSL2 cameras</li><li>Dual Channel DDR5-5600, up to 96GB</li><li>3 x LAN up to 2.5GbE</li><li>4 x RS-232/422/485</li><li>2 x USB-C & 2 USB-A  (10Gbps)</li><li>2 x CAN-FD</li></ul>|<ul><li>Operating Temperature: -20 ~ 60° C with 0.7m/s air flow</li><li>Vibration During Operation: 3 Grms, IEC 60068-2-64, random, 5 ~ 500 Hz, 1 hr/axis.</li><li>Shock During Operation 30 G, IEC 60068-2-27, half sine, 11 ms duration</li><li>EMC: Heavy industrial certificates, CE/FCC Class B, UKCA, CCC, BSMI</li></ul>|Y|
 
 Link to company website is [here.](https://campaign.advantech.online/en/AMR-Robotic-Solutions/)
 
-## **Crystal Rugged In-Vehicle Computers**
+## Crystal Rugged
 
 ![ad_comp-crystal_rugged.png](images/ad_comp-crystal_rugged.png)
 
-Crystal Rugged solutions which is used for autonomous driving and tested by one or more community members are listed below:
+These Crystal Rugged computers are for autonomous driving. The table shows which ones community members tested with Autoware.
 
-| Supported Products List | CPU                                                 | GPU                      | RAM, Interfaces                                          | Environmental                                                                 | Autoware Tested (Y/N) |
+| Product                 | CPU                                                 | GPU                      | RAM, Interfaces                                          | Environmental                                                                 | Tested with Autoware  |
 | ----------------------- | --------------------------------------------------- | ------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------- |
 | AVC 0161-AC             | Intel® Xeon® Scalable                             | Dual GPU RTX Series      | 2TB RAM,CAN, USB, Ethernet, Serial, Hot-Swap SSD         | 10-32 VoltVibration:2 G RMS 10-1000 Hz, 3 axes                                | -                     |
 | AVC0403                 | Intel® Xeon® Scalable or AMD EPYC™               | Optional (5 GPU)         | 2TB RAM, CAN, USB, Ethernet, Serial, Hot-Swap SSD        | 10-32 Volt, Vibration: 2 G RMS 10-1000 Hz, 3 axes                             | -                     |
@@ -48,13 +48,13 @@ Crystal Rugged solutions which is used for autonomous driving and tested by one 
 
 Link to company website is [here.](https://www.crystalrugged.com/products/ai-autonomous-vehicle-technology/)
 
-## **Neousys In-Vehicle Computers**
+## Neousys
 
 ![ad_comp-neousys.png](images/ad_comp-neousys.png)
 
-Neousys solutions which is used for autonomous driving and tested by one or more community members are listed below:
+These Neousys computers are for autonomous driving. The table shows which ones community members tested with Autoware.
 
-| Supported Products List | CPU                          | GPU                                | RAM, Interfaces                                                                    | Environmental                                                | Autoware Tested (Y/N) |
+| Product                 | CPU                          | GPU                                | RAM, Interfaces                                                                    | Environmental                                                | Tested with Autoware  |
 | ----------------------- | ---------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------- |
 | 8805-GC                 | AMD® EPYC™ 7003            | NVIDIA® RTX A6000/ A4500          | 512GB CAN, USB, Ethernet, Serial, Easy-Swap SSD                                    | 8-48 Volt, Vibration:MIL-STD810G, Method 514.6, Category 4   | Y                     |
 | 10208-GC                | Intel® 13th/12th-Gen Core™ | Dual 350W NVIDIA® RTX GPU         | 64GB CAN, USB, Ethernet, Serial, M2 NVMe SSD                                       | 8~48 Volt, Vibration: MIL-STD-810H, Method 514.8, Category 4 | Y                     |
@@ -62,13 +62,13 @@ Neousys solutions which is used for autonomous driving and tested by one or more
 
 Link to company website is [here.](https://www.neousys-tech.com/en/product/product-lines/edge-ai-gpu-computing)
 
-## **Vecow In-Vehicle Computers**
+## Vecow
 
 ![ad_comp-vecow.png](images/ad_comp-vecow.png)
 
-Vecow solutions which is used for autonomous driving and tested by one or more community members are listed below:
+These Vecow computers are for autonomous driving. The table shows which ones community members tested with Autoware.
 
-| Supported Products List | CPU                          | GPU                                    | RAM, Interfaces                                                   | Environmental                                                | Autoware Tested (Y/N) |
+| Product                 | CPU                          | GPU                                    | RAM, Interfaces                                                   | Environmental                                                | Tested with Autoware  |
 | ----------------------- | ---------------------------- | -------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------ | --------------------- |
 | ECX-3800 PEG            | Intel® 13th/12th-Gen Core™ | 200W power of NVIDIA® or AMD graphics | 64GB RAM, CAN, USB, Ethernet, PoE, Serial, M.2/SATA SSD, SIM Card | 12-50 Volt, Vibration:MIL-STD810G, Procedure I, 20°C to 45°C | -                     |
 | IVX-1000                | Intel® 13th/12th-Gen Core™ | NVIDIA Quadro® MXM Graphics           | 64GB RAM, Ethernet, PoE, Serial, M.2/SATA/mSATA SSD, SIM Card     | 16-160 Volt, Vibration: IEC 61373 : 2010, 40°C to 85°C       | -                     |

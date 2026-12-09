@@ -1,5 +1,7 @@
 nav:
   - index.md
-  - chassis
-  - ECUs
-  - Sensors-and-Actuators
+  - Vehicle: vehicle
+  - Compute: compute
+  - Sensors: sensors
+  - Safety island: safety-island.md
+  - Platform options: options.md
