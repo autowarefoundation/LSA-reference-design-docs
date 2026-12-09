@@ -1,53 +1,96 @@
-# Introduction
+# Campus shuttle reference design
 
-## About Reference Design Guideline for LSA Vehicles
+This guideline describes the campus shuttle, the first reference design of the [low-speed shuttle family](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/families/low-speed-shuttle/). A campus shuttle carries passengers on fixed routes in a campus, at low speed.
 
-This document serves a guideline to design and deploy a TRL-6 low speed autonomy vehicle based on Autoware. The readers can take this document as a starting point to select and configure the hardware and software components of the vehicles.
+A reference design combines a deployment profile with a reference software stack. The deployment profile sets the target: the vehicle platform, the operating conditions, and the use case. The reference software stack supplies the software. For the terms, see [Reference design concepts](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/concepts/).
 
-## Reference Design Guideline for LSA Vehicles documentation structure
+{{ diagram("images/campus-shuttle-reference-design.svg", "The deployment profile and a reference software stack make a variant of the campus shuttle reference design.") }}
 
-The reference design WG publishes the guidelines for Low Speed Autonomy (LSA) vehicles, using the following document structure shown below.
+| Field                    | Value                                                     |
+| ------------------------ | --------------------------------------------------------- |
+| Family                   | Low-speed shuttle                                         |
+| Reference design         | Campus shuttle                                            |
+| Deployment profile       | Campus shuttle platform and operating target              |
+| Reference software stack | One stack for each variant. See [Variants](#variants).    |
+| Status                   | Proposed                                                  |
+| Maintainers              | Autoware Foundation Reference Design Working Group        |
 
-![Reference Design Guideline Structure](assets/images/Structure_of_LSV_ReferenceDesign.svg)
+## Deployment profile
 
-For more details about the reference design WG, its goals and details of the Autoware Foundation working groups that oversees the project, refer to the [Reference Design WG wiki](https://github.com/autowarefoundation/RefDesignWG/wiki/)
+| Part                 | Target                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| Vehicle platform     | A shuttle with LiDARs, cameras, a GNSS/IMU, and a [safety island](platform/safety-island.md). See [Platform](platform/index.md). |
+| Operating conditions | Paved campus routes, daylight, dry weather, 15 km/h or less. See [Operating domain](operating-domain/index.md). |
+| Use case             | Passenger transport on fixed campus routes. See [Purpose](purpose/index.md).           |
 
----
+## Variants
 
-## Get Started
+One deployment profile supports several defined software configurations. Each variant records its version, its integration requirements, and its evaluation scope.
 
-This guide helps you select the right configuration for your Autoware-based low-speed autonomous (LSA) vehicle. Start by identifying your scenario, then use the reference designs to plan your build.
+The campus shuttle has two variants. Variant A comes first. Variant B starts when variant A passes its evaluation.
 
-### Common Scenarios
+| Variant | Reference software stack                                   | Platform           | Status |
+| ------- | ---------------------------------------------------------- | ------------------ | ------ |
+| **A**   | Rule-based Planning, the baseline                          | Reference platform | <span class="lsa-status">Proposed</span> |
+| **B**   | Hybrid: the Diffusion Planner and the rule-based planner, with a selector | Reference platform | <span class="lsa-status lsa-status--planned">Planned</span> |
 
-| Scenario | Environment | Speed | Key Challenge | ODD Reference |
-|----------|-------------|-------|---------------|---------------|
-| **Campus Transport** | Outdoor, paved | <15 kph | Pedestrian interaction | [LSA-CAM-0001 to 0040](./odd-definition/outdoor/index.md) |
-| **Warehouse Logistics** | Indoor, structured | <10 kph | GPS-denied navigation | [Indoor ODD](./odd-definition/indoor/index.md) |
-| **Last-Mile Delivery** | Mixed terrain | <15 kph | Sidewalk/road transitions | [LSA-CAM-0020 to 0060](./odd-definition/outdoor/index.md) |
+For the software of each variant, see [Software](software/index.md).
 
-### Real World Examples
+## Sections
 
-These Autoware-based projects demonstrate LSA deployments you can learn from:
+The guideline follows the six sections of the [reference design template](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/template/).
 
-#### Production Deployments
+<div class="grid cards" markdown>
 
-| Project | Organization | Type | Links |
-|---------|--------------|------|-------|
-| **iseAuto** | TalTech (Estonia) | Campus shuttle | [Project](https://autolab.taltech.ee/portfolio/iseauto/) \| [Autoware Foundation](https://autoware.org/autowareio/taltech/) |
-| **Aggie Auto** | NC A&T State University | Campus shuttle | [Project](https://www.aggieauto.com/about) \| [Case Study](https://autonomoustuff.com/products/case-studies/nc-a-and-t-state-university-autonomous-gem-shuttles) |
+- :material-bullseye-arrow: **[Purpose](purpose/index.md)**
 
-#### Development Platforms
+    ---
 
-| Platform | Scale | Best For | Documentation |
-|----------|-------|----------|---------------|
-| **Go-Kart** | 1/3 | Algorithm development | [Details](./get-started/GoKart/index.md) \| [Project](https://go-kart-upenn.readthedocs.io/) |
-| **RoboRacer** | 1/10 | Education, racing | [Details](./get-started/RoboRacer/index.md) \| [RoboRacer Portal](https://roboracer.ai/) |
-| **AutoSDV** | Small | Home projects | [Details](./get-started/AutoSDV/index.md) \| [AutoSDV Book](https://newslabntu.github.io/autosdv-book/) |
+    The use case, the automation target, the human roles, and the minimal risk condition.
 
-### Next Steps
+- :material-map-marker-radius: **[Operating domain](operating-domain/index.md)**
 
-1. **[Find Your Reference Design](./get-started/find-your-reference-design.md)** - Use the decision flowchart to identify which configuration matches your scenario
-2. **[Design Choices by Example](./get-started/build-examples.md)** - Review detailed component specifications for each configuration
-3. **[Hardware Configuration](./hardware-configuration/index.md)** - Deep dive into ECUs, sensors, and chassis options
-4. **[Software Configuration](./software-configuration/index.md)** - Setup guides for Autoware and middleware
+    ---
+
+    The conditions, the boundaries, the 82 campus scenarios, and the risk assessment.
+
+- :material-van-utility: **[Platform](platform/index.md)**
+
+    ---
+
+    The vehicle, the drive-by-wire system, the ECU, the sensors, and the safety island.
+
+- :material-layers-triple: **[Software](software/index.md)**
+
+    ---
+
+    The Rule-based Planning stack of variant A, its module settings, and the Hybrid stack of variant B.
+
+- :material-tools: **[Integration](integration/index.md)**
+
+    ---
+
+    The deployment on the ECU, the calibration, the time synchronization, and the maps.
+
+- :material-check-decagram: **[Evaluation](evaluation/index.md)**
+
+    ---
+
+    The method in four steps, the criteria, and the known limitations.
+
+</div>
+
+## Related deployments
+
+These deployments use a campus shuttle or a similar low-speed vehicle with Autoware. They are not evaluated as variants of this reference design.
+
+| Deployment          | Organization                     | Platform                           | Notes                                                                                     |
+| ------------------- | -------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| iseAuto             | TalTech, Estonia                 | Custom electric shuttle            | Regular campus service, private 5G network. [Project](https://autolab.taltech.ee/portfolio/iseauto/), [Autoware Foundation](https://autoware.org/autowareio/taltech/) |
+| Aggie Auto          | NC A&T State University, USA     | GEM e6 with AutonomouStuff PACMod  | Public pilot from the campus to downtown Greensboro. [Project](https://www.aggieauto.com/about) |
+| KingWayTek Micro LSV | KingWayTek, Taiwan              | Micro EV, 15 km/h or less          | Passenger and cargo transport. [Introduction (PDF)](assets/deployments/Kingway_LSV_introduction_ENG_0729AWF_v1.pdf) |
+| NTU golf cart       | NEWSLab, National Taiwan University | Electric golf cart with a CAN vehicle control unit | Supervised drives with Autoware 1.5.0. See [Software](software/index.md#reference-implementation-ntu-golf-cart). [Repository](https://github.com/NEWSLabNTU/2026-ntu-lsa) |
+
+## See also
+
+For the working group, see the [Reference Design WG wiki](https://github.com/autowarefoundation/RefDesignWG/wiki/).
