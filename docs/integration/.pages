@@ -1,0 +1,8 @@
+nav:
+  - index.md
+  - Getting started: getting-started
+  - x86-64 ECUs: x86-64-ecu
+  - ARM ECUs: arm-ecu
+  - Sensors: sensors
+  - Workflow customization (optional): workflow-customization
+  - Debian package creation (optional): package-creation

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="sensor-layout-title">
+  <title id="sensor-layout-title">A top view of the campus shuttle. The main LiDAR on the roof sees 360 degrees, near-range LiDARs at the front and the rear see the areas next to the shuttle, the front camera looks forward, and two GNSS antennas and the IMU are on the center line.</title>
+  <style data-aw-standalone="">svg { --aw-c-green: #00a352; --aw-c-indigo: var(--aw-indigo); --aw-cyan: #00c8ff; --aw-d-bg: color-mix(in srgb, var(--aw-c-indigo) 2%, var(--md-default-bg-color)); --aw-d-fg: var(--md-default-fg-color); --aw-d-group: color-mix(in srgb, var(--aw-c-indigo) 6%, var(--md-default-bg-color)); --aw-d-group-stroke: color-mix(in srgb, var(--aw-c-indigo) 25%, transparent); --aw-d-muted: var(--md-default-fg-color--light); --aw-d-node: var(--md-default-bg-color); --aw-d-node-stroke: color-mix(in srgb, var(--aw-c-indigo) 45%, transparent); --aw-green: #00e678; --aw-heading-font-family: Outfit, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; --aw-indigo: #3f2ee3; --md-default-bg-color: #fff; --md-default-fg-color: #000000de; --md-default-fg-color--light: #0000008c; font-family: var(--aw-heading-font-family); background-color: var(--aw-d-bg, #fff); } .group {
+  fill: var(--aw-d-group);
+  stroke: var(--aw-d-group-stroke);
+  stroke-width: 1.5;
+} .group.dashed {
+  stroke-dasharray: 7 5;
+} text {
+  font-size: 14px;
+  fill: var(--aw-d-fg);
+} .lbl {
+  font-weight: 600;
+} .sub {
+  font-size: 12px;
+  fill: var(--aw-d-muted);
+} .icon {
+  fill: var(--aw-d-muted);
+} .lanelet {
+  fill: color-mix(in srgb, var(--aw-indigo) 38%, transparent);
+  stroke: none;
+} .lanelet.alt {
+  fill: color-mix(in srgb, var(--aw-cyan) 40%, transparent);
+} .area {
+  fill: color-mix(in srgb, var(--aw-green) 25%, transparent);
+  stroke: var(--aw-c-green);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+} .leader {
+  fill: none;
+  stroke: var(--aw-d-muted);
+  stroke-width: 1;
+} .aw-dot {
+  fill: var(--aw-d-fg);
+  opacity: 0.12;
+} .dots {
+  fill: url("#aw-dots");
+} .card {
+  fill: var(--aw-d-node);
+  stroke: var(--aw-d-node-stroke);
+  stroke-width: 1.2;
+  filter: url("#aw-shadow");
+} .car-glass {
+  fill: url("#aw-grad-car-glass");
+  stroke: #ffffffb3;
+  stroke-width: 1;
+} .headlight {
+  fill: #9ff3ff;
+  filter: url("#aw-glow");
+} .lidar {
+  fill: url("#aw-grad-ai");
+}</style>
+  <defs data-aw-standalone=""><pattern id="aw-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle class="aw-dot" cx="2" cy="2" r="1.1" />
+    </pattern><filter
+      id="aw-glow"
+      filterUnits="userSpaceOnUse"
+      x="-2000"
+      y="-2000"
+      width="6000"
+      height="6000"
+    >
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter><linearGradient id="aw-grad-ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00c8ff" />
+      <stop offset="1" stop-color="#2a6df2" />
+    </linearGradient><linearGradient id="aw-grad-car-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="0.5" stop-color="#bfeeff" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#7fd8ff" stop-opacity="0.35" />
+    </linearGradient><filter
+      id="aw-shadow"
+      filterUnits="userSpaceOnUse"
+      x="-2000"
+      y="-2000"
+      width="6000"
+      height="6000"
+    >
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00002a" flood-opacity="0.12" />
+    </filter></defs>
+
+  <rect class="dots" x="0" y="0" width="900" height="500"/>
+
+  <!-- Fields of view -->
+  <circle class="group dashed" cx="450" cy="260" r="200"/>
+  <path class="area" d="M450 156 L351 57 A140 140 0 0 1 549 57 Z"/>
+  <path class="lanelet alt" d="M370 150 A80 80 0 0 1 530 150 Z"/>
+  <path class="lanelet alt" d="M370 370 A80 80 0 0 0 530 370 Z"/>
+
+  <!-- The shuttle, seen from above. It drives up. -->
+  <rect class="card" x="395" y="150" width="110" height="220" rx="30"/>
+  <path class="car-glass" d="M407 192 Q450 180 493 192 L488 212 Q450 204 412 212 Z"/>
+  <rect class="car-glass" x="415" y="340" width="70" height="14" rx="5"/>
+  <text class="sub" x="450" y="390" text-anchor="middle" dominant-baseline="central">Shuttle</text>
+  <rect class="headlight" x="404" y="152" width="16" height="5" rx="2.5"/>
+  <rect class="headlight" x="480" y="152" width="16" height="5" rx="2.5"/>
+
+  <!-- Sensors -->
+  <rect class="lidar" x="438" y="145" width="24" height="9" rx="4.5"/>
+  <rect class="lidar" x="438" y="366" width="24" height="9" rx="4.5"/>
+  <rect class="icon" x="443" y="166" width="14" height="9" rx="2"/>
+  <circle class="lidar" cx="450" cy="262" r="11"/>
+  <circle class="icon" cx="450" cy="228" r="6"/>
+  <circle class="icon" cx="450" cy="300" r="6"/>
+  <rect class="icon" x="442" y="316" width="16" height="12" rx="3"/>
+
+  <!-- Labels on the left -->
+  <text class="lbl" x="32" y="120" dominant-baseline="central">Near-range LiDAR, front</text>
+  <text class="sub" x="32" y="140" dominant-baseline="central">180 degrees or more, blind spots</text>
+  <path class="leader" d="M240 130 H360 L438 149"/>
+
+  <text class="lbl" x="32" y="250" dominant-baseline="central">Main LiDAR</text>
+  <text class="sub" x="32" y="270" dominant-baseline="central">Roof center, 360 degrees, NDT</text>
+  <path class="leader" d="M216 260 H439"/>
+
+  <text class="lbl" x="32" y="420" dominant-baseline="central">Near-range LiDAR, rear</text>
+  <text class="sub" x="32" y="440" dominant-baseline="central">Needed to drive backward</text>
+  <path class="leader" d="M240 430 H360 L438 372"/>
+
+  <!-- Labels on the right -->
+  <text class="lbl" x="868" y="70" text-anchor="end" dominant-baseline="central">Front camera</text>
+  <text class="sub" x="868" y="90" text-anchor="end" dominant-baseline="central">60 to 90 degrees, traffic lights</text>
+  <path class="leader" d="M680 80 H600 L457 170"/>
+
+  <text class="lbl" x="868" y="220" text-anchor="end" dominant-baseline="central">GNSS antennas</text>
+  <text class="sub" x="868" y="240" text-anchor="end" dominant-baseline="central">1 m or more apart, for the heading</text>
+  <path class="leader" d="M660 230 H560 L456 228"/>
+  <path class="leader" d="M560 230 L456 300"/>
+
+  <text class="lbl" x="868" y="330" text-anchor="end" dominant-baseline="central">IMU</text>
+  <text class="sub" x="868" y="350" text-anchor="end" dominant-baseline="central">Near the rear axle</text>
+  <path class="leader" d="M820 340 H560 L458 322"/>
+</svg>

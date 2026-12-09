@@ -1,7 +1,8 @@
 nav:
-  - Get Started: index.md
-  - Reference Designs: get-started
-  - ODD Definition: odd-definition
-  - Hardware Configuration: hardware-configuration
-  - Software Configuration: software-configuration
-  - Evaluation and Testing: evaluation-and-testing
+  - Overview: index.md
+  - Purpose: purpose
+  - Operating domain: operating-domain
+  - Platform: platform
+  - Software: software
+  - Integration: integration
+  - Evaluation: evaluation
