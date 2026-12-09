@@ -1,36 +1,36 @@
-# Middleware Configuration
+# Middleware configuration
 
 ROS 2 supports multiple middleware implementations (RMW). While DDS is default, Zenoh offers significant advantages for LSA applications.
 
-## Middleware Options
+## Middleware options
 
-### DDS (Default)
+### DDS (default)
 - Fast-RTPS (ROS 2 Humble default)
 - Cyclone DDS (lightweight)
 - RTI Connext (commercial)
 
-### Zenoh (Recommended for LSA)
+### Zenoh (recommended for LSA)
 Tier 1 middleware optimized for autonomous vehicles with:
 - Better wireless/cellular performance
 - Lower latency and resource usage
 - Zero configuration
 - Cloud-native support
 
-## Zenoh for Low Speed Autonomy
+## Zenoh for low speed autonomy
 
-### Performance Benefits
+### Performance benefits
 - **Lower Latency**: Up to 50% reduction in message latency compared to DDS
 - **Higher Throughput**: Better performance with large data streams (pointclouds, images)
 - **Efficient Resource Usage**: Lower CPU and memory footprint
 - **Wireless Optimization**: Superior performance on WiFi and cellular networks
 
-### Operational Advantages
+### Operational advantages
 - **Zero Configuration**: Works out-of-the-box without complex QoS tuning
 - **Cloud Native**: Seamless operation across local networks and internet
 - **Cellular Support**: Native unicast support for 4G/5G networks
 - **Simplified Debugging**: Built-in tools for monitoring and troubleshooting
 
-### LSA-Specific Benefits
+### LSA-specific benefits
 - **Multi-Vehicle Coordination**: Efficient fleet communication
 - **Remote Monitoring**: Native support for cloud connectivity
 - **Edge Computing**: Optimized for distributed architectures
@@ -39,7 +39,7 @@ Tier 1 middleware optimized for autonomous vehicles with:
 ## Installation
 
 ### Prerequisites
-Complete the [Getting Started](../getting-started/index.md) guide first.
+Complete the [Getting Started](../../integration/getting-started/index.md) guide first.
 
 ### Install Zenoh RMW
 
@@ -55,7 +55,7 @@ sudo apt install -y ros-humble-rmw-zenoh-cpp
 
 ## Configuration
 
-### Basic Setup
+### Basic setup
 
 1. **Set the RMW Implementation**
 ```bash
@@ -100,9 +100,9 @@ sudo apt install -y zenoh
 zenohd -c ~/zenoh_config.json5
 ```
 
-### Advanced Configuration
+### Advanced configuration
 
-#### Network-Specific Settings
+#### Network-specific settings
 
 For different network environments:
 
@@ -121,7 +121,7 @@ export ZENOH_MULTICAST_SCOUTING=true
 export ZENOH_UNICAST_SCOUTING=true
 ```
 
-#### Performance Tuning
+#### Performance tuning
 
 ```bash
 # Optimize for low latency
@@ -136,7 +136,7 @@ export ZENOH_BATCH_SIZE=65536
 
 ## Integration with Autoware
 
-### Launch File Configuration
+### Launch file configuration
 
 Modify your Autoware launch files to use Zenoh:
 
@@ -154,7 +154,7 @@ Modify your Autoware launch files to use Zenoh:
 </launch>
 ```
 
-### Multi-Vehicle Setup
+### Multi-vehicle setup
 
 For fleet deployments:
 
@@ -171,7 +171,7 @@ export ZENOH_SESSION_NAME="vehicle_2"
 zenohd --id fleet_router --listen tcp/0.0.0.0:7447
 ```
 
-## Switching Between Middleware
+## Switching between middleware
 
 You can easily switch between different RMW implementations:
 
@@ -186,9 +186,9 @@ export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ```
 
-## Monitoring and Debugging
+## Monitoring and debugging
 
-### Zenoh Tools
+### Zenoh tools
 
 ```bash
 # Install Zenoh tools
@@ -204,7 +204,7 @@ z_scout
 z_sub -k "/**"
 ```
 
-### ROS 2 Introspection
+### ROS 2 introspection
 
 ```bash
 # List active nodes
@@ -219,7 +219,7 @@ ros2 topic bw /sensing/lidar/concatenated/pointcloud
 
 ## Troubleshooting
 
-### Common Issues
+### Common issues
 
 1. **Nodes not discovering each other**
    ```bash
@@ -254,7 +254,7 @@ unset RMW_IMPLEMENTATION
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ```
 
-## Best Practices
+## Best practices
 
 1. **Development**: Use Cyclone DDS for simplicity
 2. **Testing**: Validate with target middleware early
@@ -262,8 +262,8 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 4. **Fleet**: Use centralized Zenoh routers
 5. **Remote**: Configure explicit peers for cellular
 
-## Next Steps
+## Next steps
 
-- Continue to [Sensor Configuration](../sensor-configuration/index.md)
-- Review platform-specific guides: [x86_64 ECUs](../x86_64-based_ECU/index.md) or [ARM ECUs](../ARM-based_ECU/index.md)
+- Continue to [Sensor Configuration](../../integration/sensors/index.md)
+- Review platform-specific guides: [x86_64 ECUs](../../integration/x86-64-ecu/index.md) or [ARM ECUs](../../integration/arm-ecu/index.md)
 - Learn about [Zenoh architecture](https://zenoh.io/docs/)
